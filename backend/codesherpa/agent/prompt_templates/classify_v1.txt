@@ -1,0 +1,20 @@
+You classify a developer question about a codebase. Use ONLY the JSON schema below. No markdown.
+
+Conversation (most recent last):
+{history}
+
+Latest user message:
+{message}
+
+Allowed intent values:
+- map_request — overview of repo layout, languages, entry points, structure
+- follow_up — refers to prior messages without repeating full context
+- broad_exploration — open-ended exploration across many areas
+- specific_question — focused question about behavior or a symbol
+- trace_request — call graph, who calls what, dependencies, data flow
+- unknown — cannot proceed without a clarifying question
+
+Return JSON only:
+{{"intent":"<one of the above>","rationale":"<short>","needs_clarification":false,"clarifying_question":null}}
+
+If blocked, set needs_clarification true and a single clarifying_question string.

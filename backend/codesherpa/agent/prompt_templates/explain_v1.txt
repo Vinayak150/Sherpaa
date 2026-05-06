@@ -1,0 +1,12 @@
+Answer the user question using ONLY the evidence below.
+
+Question:
+{question}
+
+Evidence (code excerpts and tool output):
+{evidence}
+
+Instructions:
+- Explain in plain language with explicit citations to file paths and symbols when possible.
+- If evidence is insufficient, say exactly what is missing; do not speculate.
+- If multiple implementations exist, compare them briefly with citations.

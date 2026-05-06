@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/errorboundary.tsx","./src/api.ts","./src/main.tsx","./src/pages/explorerpage.tsx","./src/pages/memorypage.tsx","./src/pages/notfoundpage.tsx","./src/pages/projectspage.tsx"],"version":"5.6.3"}

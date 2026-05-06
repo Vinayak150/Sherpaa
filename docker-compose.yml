@@ -1,0 +1,28 @@
+# Code Sherpa — API + UI. Oracle is optional for local dev (empty ORACLE_* = health-only).
+# Production: set ORACLE_USER, ORACLE_PASSWORD, ORACLE_DSN (and wallet vars if used).
+# Dev reload: docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+# Example DSN from containers to host DB: host.docker.internal:1521/FREEPDB1
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - .env
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: "8000"
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - api

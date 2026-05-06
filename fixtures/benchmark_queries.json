@@ -1,0 +1,19 @@
+{
+  "semantic": [
+    "how does session authentication work",
+    "where is the token verified"
+  ],
+  "exact_name": [
+    "AuthMiddleware",
+    "verify_token",
+    "SESSION_COOKIE_NAME"
+  ],
+  "trace": [
+    "what calls step_c",
+    "entrypoint call chain"
+  ],
+  "map": [
+    "repository structure",
+    "list main modules"
+  ]
+}

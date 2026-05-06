@@ -1,0 +1,19 @@
+# Merge for local API hot-reload: docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+# Oracle remains optional (configure in .env or leave empty for UI-only / health checks).
+
+services:
+  api:
+    volumes:
+      - ./backend/codesherpa:/app/codesherpa
+    command:
+      [
+        "uvicorn",
+        "codesherpa.main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--reload",
+      ]
+    environment:
+      PYTHONUNBUFFERED: "1"

@@ -1,0 +1,13 @@
+-- Code Sherpa: Oracle 23ai+ / 26ai reference
+--
+-- Authoritative, idempotent DDL is applied by the application:
+--   POST /api/admin/init-schema
+--   (implementation: backend/codesherpa/database/schema.py)
+--
+-- Expectations:
+--   - VECTOR(dimension, FLOAT32) columns on cs_code_chunks.embedding and cs_semantic_memory.embedding
+--   - EMBEDDING_DIMENSION in .env must match the model output (CodeRankEmbed default 768)
+--   - Optional CREATE VECTOR INDEX ... PARAMETERS (TYPE IVF, NEIGHBOR PARTITIONS ...)
+--   - Optional Oracle Text CONTEXT indexes on CLOB columns (requires CTXSYS privilege)
+--
+-- Do not run this file as-is; it documents the source of truth in Python.
